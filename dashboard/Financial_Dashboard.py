@@ -23,12 +23,16 @@ def format_rupiah(value):
 # LOAD DATA
 # ==================================================
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 customer_df = pd.read_csv(
-    "../data/dashboard_customer.csv"
+    BASE_DIR / "data" / "dashboard_customer.csv"
 )
 
 transaction_df = pd.read_csv(
-    "../data/dashboard_transaction.csv"
+    BASE_DIR / "data" / "dashboard_transaction.csv"
 )
 
 selected_customer = st.sidebar.selectbox(

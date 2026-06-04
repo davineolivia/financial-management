@@ -16,7 +16,13 @@ st.set_page_config(
 # LOAD DATA
 # ==========================================
 
-customer_df = pd.read_csv("../data/dashboard_customer.csv")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+customer_df = pd.read_csv(
+    BASE_DIR / "data" / "dashboard_customer.csv"
+)
 
 selected_customer = st.sidebar.selectbox(
     "👤 Select Customer",
